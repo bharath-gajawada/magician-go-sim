@@ -1,0 +1,5 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT imu_drift_10s_deg 0.0
+RESULT gyro_z_while_turning_45 45.0
+RESULT imu_yaw_change_deg 91.8
+script finished

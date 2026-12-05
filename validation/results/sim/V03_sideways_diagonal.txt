@@ -1,0 +1,7 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT odom_x_after_left 0.0
+RESULT odom_y_after_left 30.0
+RESULT odom_x_after_diag 30.0
+RESULT odom_y_after_diag 0.0
+RESULT odom_yaw_after_diag 0.0
+script finished

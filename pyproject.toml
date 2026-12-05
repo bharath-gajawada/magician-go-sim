@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "magician-go-sim"
+version = "0.3.0"
+description = "Simulator for Dobot Magician Go DobotLab (Python Lab) scripts, with a layout builder"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+images = ["Pillow>=9"]
+dev = ["pytest>=7", "Pillow>=9"]
+
+[project.scripts]
+go-sim = "magician_go_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["magician_go_sim.runtime.vendor*"]
+
+[tool.setuptools.exclude-package-data]
+magician_go_sim = ["runtime/vendor/MagicianGo.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::pytest.PytestUnraisableExceptionWarning"]

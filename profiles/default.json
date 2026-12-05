@@ -1,0 +1,69 @@
+{
+  "length_cm": 46.3,
+  "width_cm": 28.9,
+  "max_speed_cm_s": 100.0,
+  "default_linear_cm_s": 20.0,
+  "default_angular_deg_s": 40.0,
+  "us_range_cm": 30.0,
+  "us_sector_deg": 60.0,
+  "us_min_cm": 2.0,
+  "us_none_cm": 30.0,
+  "us_rays": 9,
+  "us_unit": "cm",
+  "car_cam_fov_deg": 60.0,
+  "car_cam_range_cm": 60.0,
+  "sign_range_cm": 50.0,
+  "arm_cam_fov_deg": 50.0,
+  "arm_cam_min_cm": 10.0,
+  "arm_cam_max_cm": 45.0,
+  "image_w": 640,
+  "image_h": 480,
+  "line_lookahead_cm": 15.0,
+  "line_view_cm": 25.0,
+  "trace_gain": 4.0,
+  "full_voltage": 12.6,
+  "empty_voltage": 9.9,
+  "endurance_min": 150.0,
+  "low_battery_pct": 10.0,
+  "cutoff_pct": 5.0,
+  "safety_switch": false,
+  "direction_map": {
+    "1": [
+      1,
+      0,
+      0
+    ],
+    "2": [
+      -1,
+      0,
+      0
+    ],
+    "3": [
+      0,
+      1,
+      0
+    ],
+    "4": [
+      0,
+      -1,
+      0
+    ],
+    "5": [
+      0,
+      0,
+      1
+    ],
+    "6": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "linear_scale": 1.0,
+  "rotation_scale": 1.0,
+  "command_latency_s": 0.0,
+  "rpc_latency_s": 0.02,
+  "sensor_noise": false,
+  "us_noise_cm": 0.3,
+  "gyro_drift_deg_s": 0.0
+}

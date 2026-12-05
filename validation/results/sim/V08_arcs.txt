@@ -1,0 +1,8 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT arc1_x 30.0
+RESULT arc1_y 30.0
+RESULT arc1_yaw 90.0
+RESULT arc2_x 0.0
+RESULT arc2_y 60.0
+RESULT arc2_yaw 180.0
+script finished

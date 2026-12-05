@@ -1,0 +1,9 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT odom_x_after_reset 0.0
+RESULT odom_y_after_reset 0.0
+RESULT odom_yaw_after_reset 0.0
+RESULT battery_voltage_v 12.6
+RESULT battery_percent 100.0
+RESULT imu_roll 0.0
+RESULT imu_pitch 0.0
+script finished

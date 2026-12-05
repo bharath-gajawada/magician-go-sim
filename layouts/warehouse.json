@@ -1,0 +1,122 @@
+{
+  "version": 2,
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "yaw": "CCW positive"
+  },
+  "name": "Warehouse aisles",
+  "notes": "",
+  "floor": {
+    "width": 360,
+    "height": 240
+  },
+  "start": {
+    "x": 30,
+    "y": 30,
+    "yaw": 0
+  },
+  "walls": [
+    {
+      "cx": 110,
+      "cy": 120,
+      "w": 20,
+      "h": 130,
+      "angle": 0.0
+    },
+    {
+      "cx": 190,
+      "cy": 120,
+      "w": 20,
+      "h": 130,
+      "angle": 0.0
+    },
+    {
+      "cx": 270,
+      "cy": 120,
+      "w": 20,
+      "h": 130,
+      "angle": 0.0
+    }
+  ],
+  "line": [],
+  "objects": [
+    {
+      "x": 300,
+      "y": 60,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 300,
+      "y": 120,
+      "color": "blue",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 300,
+      "y": 180,
+      "color": "green",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    }
+  ],
+  "tags": [
+    {
+      "x": 330,
+      "y": 120,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 1,
+      "name": "stop",
+      "angle": 0.0
+    }
+  ],
+  "signs": [],
+  "waypoints": [
+    {
+      "x": 70,
+      "y": 30,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 70,
+      "y": 200,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 150,
+      "y": 200,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 150,
+      "y": 30,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    }
+  ]
+}

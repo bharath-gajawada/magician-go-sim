@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "yaw": "CCW positive"
+  },
+  "name": "Validation signs and blocks",
+  "notes": "",
+  "floor": {
+    "width": 300,
+    "height": 200
+  },
+  "start": {
+    "x": 50,
+    "y": 100,
+    "yaw": 0
+  },
+  "walls": [],
+  "line": [],
+  "objects": [
+    {
+      "x": 72,
+      "y": 105,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 80,
+      "y": 95,
+      "color": "blue",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    }
+  ],
+  "tags": [],
+  "signs": [
+    {
+      "x": 103.15,
+      "y": 100,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    }
+  ],
+  "waypoints": []
+}

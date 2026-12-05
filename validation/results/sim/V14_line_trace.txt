@@ -1,0 +1,6 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT trace_odom_x -56.1
+RESULT trace_odom_y 19.7
+RESULT trace_mean_abs_angle 8.3
+RESULT trace_max_abs_angle 17.6
+script finished

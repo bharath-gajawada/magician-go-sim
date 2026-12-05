@@ -1,0 +1,6 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT elapsed_forward_phase_s 3.54
+RESULT odom_x_after_3s_at_20 60.4
+RESULT odom_y_after_3s_at_20 0.0
+RESULT yaw_after_3s_at_30 90.6
+script finished

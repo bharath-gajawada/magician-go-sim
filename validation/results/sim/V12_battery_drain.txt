@@ -1,0 +1,6 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT battery_voltage_start_v 12.6
+RESULT battery_voltage_end_v 12.59
+RESULT battery_percent_start 100.0
+RESULT battery_percent_end 99.7
+script finished

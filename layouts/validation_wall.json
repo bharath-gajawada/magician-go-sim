@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "yaw": "CCW positive"
+  },
+  "name": "Validation wall 20 cm ahead",
+  "notes": "",
+  "floor": {
+    "width": 300,
+    "height": 200
+  },
+  "start": {
+    "x": 30,
+    "y": 100,
+    "yaw": 0
+  },
+  "walls": [
+    {
+      "cx": 75.65,
+      "cy": 100,
+      "w": 5,
+      "h": 200,
+      "angle": 0.0
+    }
+  ],
+  "line": [],
+  "objects": [],
+  "tags": [],
+  "signs": [],
+  "waypoints": []
+}

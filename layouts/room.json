@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "yaw": "CCW positive"
+  },
+  "name": "Room with obstacles",
+  "notes": "",
+  "floor": {
+    "width": 300,
+    "height": 200
+  },
+  "start": {
+    "x": 40,
+    "y": 40,
+    "yaw": 0
+  },
+  "walls": [
+    {
+      "cx": 120,
+      "cy": 100,
+      "w": 8,
+      "h": 70,
+      "angle": 0.0
+    },
+    {
+      "cx": 190,
+      "cy": 45,
+      "w": 40,
+      "h": 8,
+      "angle": 0.0
+    },
+    {
+      "cx": 240,
+      "cy": 170,
+      "w": 50,
+      "h": 8,
+      "angle": 30
+    }
+  ],
+  "line": [],
+  "objects": [],
+  "tags": [],
+  "signs": [],
+  "waypoints": [
+    {
+      "x": 60,
+      "y": 150,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 160,
+      "y": 160,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 260,
+      "y": 60,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    }
+  ]
+}

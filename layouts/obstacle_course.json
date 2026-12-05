@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "yaw": "CCW positive"
+  },
+  "name": "Obstacle course",
+  "notes": "",
+  "floor": {
+    "width": 400,
+    "height": 180
+  },
+  "start": {
+    "x": 30,
+    "y": 90,
+    "yaw": 0
+  },
+  "walls": [
+    {
+      "cx": 100,
+      "cy": 60,
+      "w": 8,
+      "h": 80,
+      "angle": 0.0
+    },
+    {
+      "cx": 170,
+      "cy": 120,
+      "w": 8,
+      "h": 80,
+      "angle": 0.0
+    },
+    {
+      "cx": 240,
+      "cy": 60,
+      "w": 8,
+      "h": 80,
+      "angle": 0.0
+    },
+    {
+      "cx": 310,
+      "cy": 120,
+      "w": 8,
+      "h": 80,
+      "angle": 0.0
+    }
+  ],
+  "line": [],
+  "objects": [],
+  "tags": [],
+  "signs": [],
+  "waypoints": [
+    {
+      "x": 370,
+      "y": 90,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    }
+  ]
+}

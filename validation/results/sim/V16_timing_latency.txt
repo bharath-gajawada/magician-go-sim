@@ -1,0 +1,6 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT time_per_odometer_read_s 0.02
+RESULT time_per_ultrasonic_read_s 0.02
+RESULT time_move_20cm_at_20_s 1.02
+RESULT time_move_20cm_at_50_s 0.42
+script finished

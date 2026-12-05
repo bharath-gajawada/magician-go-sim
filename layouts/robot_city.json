@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "yaw": "CCW positive"
+  },
+  "name": "Robot city (approximate)",
+  "notes": "Ring road and sign positions are placeholders; the official map geometry is not reproduced.",
+  "floor": {
+    "width": 328,
+    "height": 235
+  },
+  "start": {
+    "x": 40,
+    "y": 40,
+    "yaw": 0
+  },
+  "walls": [],
+  "line": [
+    [
+      40.0,
+      40.0
+    ],
+    [
+      288.0,
+      40.0
+    ],
+    [
+      288.0,
+      195.0
+    ],
+    [
+      40.0,
+      195.0
+    ],
+    [
+      40.0,
+      40.0
+    ]
+  ],
+  "objects": [],
+  "tags": [],
+  "signs": [
+    {
+      "x": 150,
+      "y": 55,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0
+    },
+    {
+      "x": 280,
+      "y": 60,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "wh",
+      "angle": 0
+    },
+    {
+      "x": 285,
+      "y": 180,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "apt",
+      "angle": 90
+    },
+    {
+      "x": 120,
+      "y": 190,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "spm",
+      "angle": 180
+    }
+  ],
+  "waypoints": []
+}

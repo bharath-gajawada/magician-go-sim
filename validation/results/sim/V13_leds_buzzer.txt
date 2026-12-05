@@ -1,0 +1,3 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT led_buzzer_sequence_done 1
+script finished

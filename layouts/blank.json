@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "yaw": "CCW positive"
+  },
+  "name": "Blank floor",
+  "notes": "",
+  "floor": {
+    "width": 300,
+    "height": 200
+  },
+  "start": {
+    "x": 40,
+    "y": 40,
+    "yaw": 0
+  },
+  "walls": [],
+  "line": [],
+  "objects": [],
+  "tags": [],
+  "signs": [],
+  "waypoints": []
+}

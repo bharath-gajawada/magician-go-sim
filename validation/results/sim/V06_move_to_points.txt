@@ -1,0 +1,11 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT pos1_x 40.0
+RESULT pos1_y 0.0
+RESULT pos2_x 40.0
+RESULT pos2_y 40.0
+RESULT pos3_x 0.0
+RESULT pos3_y 40.0
+RESULT pos4_x 0.0
+RESULT pos4_y 0.0
+RESULT final_yaw 0.0
+script finished

@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "units": {
+    "length": "cm",
+    "angle": "deg",
+    "yaw": "CCW positive"
+  },
+  "name": "L-shaped corridor",
+  "notes": "",
+  "floor": {
+    "width": 300,
+    "height": 250
+  },
+  "start": {
+    "x": 30,
+    "y": 40,
+    "yaw": 0
+  },
+  "walls": [
+    {
+      "cx": 110.0,
+      "cy": 10.0,
+      "w": 223.0,
+      "h": 3.0,
+      "angle": 0.0
+    },
+    {
+      "cx": 220.0,
+      "cy": 130.0,
+      "w": 243.0,
+      "h": 3.0,
+      "angle": 90.0
+    },
+    {
+      "cx": 80.0,
+      "cy": 70.0,
+      "w": 163.0,
+      "h": 3.0,
+      "angle": 0.0
+    },
+    {
+      "cx": 160.0,
+      "cy": 160.0,
+      "w": 183.0,
+      "h": 3.0,
+      "angle": 90.0
+    }
+  ],
+  "line": [],
+  "objects": [],
+  "tags": [],
+  "signs": [],
+  "waypoints": [
+    {
+      "x": 90,
+      "y": 40,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 190,
+      "y": 40,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    },
+    {
+      "x": 190,
+      "y": 200,
+      "color": "red",
+      "shape": "cube",
+      "tag_id": 0,
+      "name": "stop",
+      "angle": 0.0
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+# Python bytecode and package metadata
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Build and install artifacts
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test, coverage, and type-check caches
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.pytype/
+.ruff_cache/
+
+# IDE and editor files
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment variables and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# DobotLab API source is supplied locally, not distributed with this project.
+src/magician_go_sim/runtime/vendor/MagicianGo.py
+
+# Real-robot output is local by default; add it explicitly when intended for publication.
+validation/results/real/*.txt
+!validation/results/real/.gitkeep

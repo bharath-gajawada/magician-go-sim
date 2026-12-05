@@ -1,0 +1,10 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT yaw_odom_after_90 90.0
+RESULT yaw_imu_after_90 90.0
+RESULT time_rotate_90_s 2.27
+RESULT yaw_odom_after_back_to_0 0.0
+RESULT yaw_imu_after_back_to_0 0.0
+RESULT yaw_odom_after_180_abs 180.0
+RESULT odom_x_after_rotations 0.0
+RESULT odom_y_after_rotations 0.0
+script finished

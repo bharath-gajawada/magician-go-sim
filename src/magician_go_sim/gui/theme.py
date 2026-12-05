@@ -1,0 +1,18 @@
+"""Colours shared by the canvas and panels."""
+BG = "#DDE3E9"
+FLOOR = "#F6F8FA"
+GRID = "#E3E8ED"
+GRID_MAJOR = "#C3CCD6"
+INK = "#1B2733"
+WALL = "#3B4754"
+ROBOT = "#0F766E"
+ROBOT_FILL = "#9AD4CD"
+START = "#2A5BD7"
+WAYPOINT = "#C98A00"
+TRAIL = "#0F766E"
+RAY = "#D9480F"
+FOV = "#7A8794"
+SELECT = "#2A5BD7"
+SIGN = "#C92A2A"
+COLOR_HEX = {"red": "#D6336C", "green": "#2F9E44", "blue": "#1C7ED6", "yellow": "#F2B90F",
+             "orange": "#F76707", "purple": "#7048E8"}

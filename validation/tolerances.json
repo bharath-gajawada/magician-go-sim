@@ -1,0 +1,18 @@
+{
+  "_comment": "Absolute tolerance per RESULT name prefix; the longest matching prefix wins. Edit to taste.",
+  "default": 2.0,
+  "time_": 0.5,
+  "time_per_": 0.05,
+  "yaw_": 3.0,
+  "odom_yaw": 3.0,
+  "closing_": 3.0,
+  "closing_yaw": 3.0,
+  "arc": 3.0,
+  "us_": 1.5,
+  "front_reading": 1.5,
+  "battery_voltage": 0.3,
+  "battery_percent": 2.0,
+  "trace_": 10.0,
+  "imu_drift": 1.0,
+  "gyro_": 5.0
+}

@@ -1,0 +1,6 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT closing_x -0.0
+RESULT closing_y 0.0
+RESULT closing_yaw -0.0
+RESULT time_square_s 17.16
+script finished

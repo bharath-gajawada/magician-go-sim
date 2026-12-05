@@ -1,0 +1,5 @@
+# PROFILE linear_scale=1.0 rotation_scale=1.0 rpc_latency_s=0.02
+RESULT front_reading_after_stop 11.75
+RESULT odom_x_at_stop 8.25
+RESULT polls_until_stop 23
+script finished
