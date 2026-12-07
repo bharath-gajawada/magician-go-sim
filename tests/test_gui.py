@@ -143,6 +143,22 @@ def test_save_and_open_roundtrip_and_background(app, tmp_path):
     assert Layout.load(str(p)).background.path == str(img)
 
 
+def test_robot_render_has_2_5d_details_and_accurate_footprint(app):
+    from magician_go_sim.core.geometry import robot_polygon
+
+    app.canvas.draw()
+    for tag in ("robot-body", "robot-arm", "robot-wheel"):
+        assert app.canvas.find_withtag(tag)
+
+    footprint = app.canvas.find_withtag("robot-footprint")
+    assert len(footprint) == 1
+    expected = [coord for point in robot_polygon(
+        app.engine.x, app.engine.y, app.engine.yaw,
+        app.engine.profile.length_cm, app.engine.profile.width_cm,
+    ) for coord in app.canvas.w2s(*point)]
+    assert app.canvas.coords(footprint[0]) == pytest.approx(expected)
+
+
 def test_script_run_from_gui_and_collision_flag(app):
     app.editor.delete("1.0", tk.END)
     app.editor.insert("1.0", "go.set_move_dist(x=30, y=0, Vx=50, Vy=50)\nprint(go.get_odometer_data())\n")

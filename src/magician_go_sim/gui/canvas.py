@@ -410,33 +410,72 @@ class SimCanvas(tk.Canvas):
             self.create_line(*[v for q in ring for v in q], fill=C.FOV, dash=(3, 3))
 
     def _draw_robot(self, snap):
-        eng = self.app.engine
-        p = eng.profile
+        p = self.app.engine.profile
         poly = robot_polygon(snap["x"], snap["y"], snap["yaw"], p.length_cm, p.width_cm)
-        pts = [v for q in poly for v in self.w2s(*q)]
+        ground = [self.w2s(*point) for point in poly]
+        height = max(5.0, p.width_cm * self.scale * 0.16)
+        deck = [(x, y - height) for x, y in ground]
         hit = snap["collided"]
-        self.create_polygon(*pts, fill=C.ROBOT_FILL, outline="#C92A2A" if hit else C.ROBOT, width=3 if hit else 2)
-        # mecanum wheels (decorative) at the four corners
-        for sx_, sy_ in ((0.32, 1), (0.32, -1), (-0.32, 1), (-0.32, -1)):
-            c = rot((sx_ * p.length_cm, sy_ * (p.width_cm / 2 + 0.5)), snap["yaw"])
-            wheel = oriented_rect(snap["x"] + c[0], snap["y"] + c[1], 9.0, 3.5, snap["yaw"])
-            self.create_polygon(*[v for q in wheel for v in self.w2s(*q)], fill="#46535F", outline="")
-        f1, f2 = self.w2s(*poly[0]), self.w2s(*poly[3])
-        self.create_line(*f1, *f2, fill=C.ROBOT, width=5)
+        outline = "#C92A2A" if hit else C.ROBOT
+
+        self.create_polygon(*[v for point in ground for v in point], fill="#AEB8C1", outline="",
+                            tags=("robot-shadow",))
+        for lx, ly in ((0.32, 1), (0.32, -1), (-0.32, 1), (-0.32, -1)):
+            offset = rot((lx * p.length_cm, ly * (p.width_cm / 2 + 0.5)), snap["yaw"])
+            wheel = oriented_rect(snap["x"] + offset[0], snap["y"] + offset[1], 9.0, 3.5, snap["yaw"])
+            self.create_polygon(*[v for point in wheel for v in self.w2s(*point)], fill="#34404A",
+                                outline="#202A32", tags=("robot-wheel",))
+
+        # Raised deck sides create depth while the unchanged ground outline stays true to the collision footprint.
+        for a, b, color in ((0, 3, "#66737D"), (3, 2, "#48545E")):
+            side = (ground[a], ground[b], deck[b], deck[a])
+            self.create_polygon(*[v for point in side for v in point], fill=color, outline="#34404A",
+                                tags=("robot-body",))
+        self.create_polygon(*[v for point in ground for v in point], fill="", outline=outline,
+                            width=2, tags=("robot-footprint",))
+        self.create_polygon(*[v for point in deck for v in point], fill="#E9EDF0", outline=outline,
+                            width=2 if hit else 1, tags=("robot-body",))
+
         cx, cy = self.w2s(snap["x"], snap["y"])
-        hx, hy = self.w2s(snap["x"] + math.cos(math.radians(snap["yaw"])) * p.length_cm * 0.38,
-                          snap["y"] + math.sin(math.radians(snap["yaw"])) * p.length_cm * 0.38)
-        self.create_line(cx, cy, hx, hy, fill=C.ROBOT, width=2, arrow=tk.LAST)
+        top_cy = cy - height
+        panel = oriented_rect(snap["x"], snap["y"], p.length_cm * 0.38, p.width_cm * 0.58, snap["yaw"])
+        panel_points = [(self.w2s(*point)[0], self.w2s(*point)[1] - height - 1) for point in panel]
+        self.create_polygon(*[v for point in panel_points for v in point], fill="#D6DEE4", outline="#9AA7B1",
+                            tags=("robot-body",))
+
+        front_left = (self.w2s(*poly[0])[0], self.w2s(*poly[0])[1] - height)
+        front_right = (self.w2s(*poly[3])[0], self.w2s(*poly[3])[1] - height)
+        self.create_line(*front_left, *front_right, fill="#2D74DA", width=max(2, self.scale * 1.4),
+                         tags=("robot-bumper",))
+
+        # A fixed arm silhouette is illustrative; arm motion is not physically modelled.
+        arm_points = []
+        for x_cm, y_cm in ((0, 0), (p.length_cm * 0.13, 0), (p.length_cm * 0.29, -p.width_cm * 0.10)):
+            wx, wy = rot((x_cm, y_cm), snap["yaw"])
+            sx, sy = self.w2s(snap["x"] + wx, snap["y"] + wy)
+            arm_points.append((sx, sy - height - self.scale * 2))
+        arm_width = max(2, min(7, self.scale * 1.6))
+        self.create_line(*[v for point in arm_points for v in point], fill="#64727D", width=arm_width,
+                         capstyle=tk.ROUND, joinstyle=tk.ROUND, tags=("robot-arm",))
+        for sx, sy in arm_points[:2]:
+            self.create_oval(sx - arm_width, sy - arm_width, sx + arm_width, sy + arm_width,
+                             fill="#F4F6F7", outline="#596773", tags=("robot-arm",))
+        tip_x, tip_y = arm_points[-1]
+        tool_color = "#F59F00" if snap["arm"]["suction"] or snap["arm"]["grip"] else "#596773"
+        self.create_oval(tip_x - 4, tip_y - 3, tip_x + 4, tip_y + 3, fill=tool_color, outline="#34404A",
+                          tags=("robot-arm",))
+
         for idx, corner in zip((1, 2, 3, 4), (poly[0], poly[3], poly[2], poly[1])):
             r_, g_, b_, _ = snap["leds"][idx]
             lit = (r_, g_, b_) != (0, 0, 0)
             col = "#%02x%02x%02x" % tuple(max(0, min(255, v)) for v in (r_, g_, b_))
             sx, sy = self.w2s(*corner)
-            self.create_oval(sx - 6, sy - 6, sx + 6, sy + 6, fill=col if lit else "#8A96A3", outline=C.INK)
-        if snap["arm"]["suction"] or snap["arm"]["grip"]:
-            self.create_oval(cx - 5, cy - 5, cx + 5, cy + 5, fill="#F59F00", outline=C.INK)
+            sy -= height
+            radius = max(3, min(6, self.scale * 1.5))
+            self.create_oval(sx - radius, sy - radius, sx + radius, sy + radius,
+                             fill=col if lit else "#87949E", outline="#34404A", tags=("robot-led",))
         if snap["alarm"] in ("obstacle", "low_battery"):
-            self.create_text(cx, cy - p.width_cm * self.scale / 2 - 12, text="ALARM: " + snap["alarm"],
+            self.create_text(cx, top_cy - p.width_cm * self.scale / 2 - 12, text="ALARM: " + snap["alarm"],
                              fill="#C92A2A", font=("TkDefaultFont", 9, "bold"))
 
     def _draw_selection(self):
