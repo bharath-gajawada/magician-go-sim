@@ -1,11 +1,15 @@
 # Writing scripts
 
-A script is exactly what you would paste into DobotLab's **Python Lab** for a Magician Go. The simulator pre-defines the
-same names DobotLab does:
+Scripts use the same Python names as DobotLab's **Python Lab** for the Magician Go. In this guide, an **API** is the set
+of functions a program calls to control the robot or read its sensors. The local `MagicianGo.py` file contains Dobot's
+`MagicianGoApi` class; the simulator loads that class when you pass the file with `--api`. The simulator provides the
+virtual behavior for supported calls instead of connecting to a physical robot.
+
+The simulator makes these names available:
 
 | Name | What it is |
 |---|---|
-| `go` | the chassis API – a local `MagicianGoApi` class supplied with `--api` (`set_move_dist`, `get_ultrasonic_data`, …) |
+| `go` | the chassis API – methods from the local `MagicianGoApi` class (`set_move_dist`, `get_ultrasonic_data`, …) |
 | `beta_go` | Dobot's chassis helpers (`set_ptp_car`, `car_camera_is_detected`, `stop_point`, …) – *approximated* |
 | `m_lite` | the Magician Lite arm (`set_ptpcmd`, `set_endeffector_suctioncup`, …) – *approximated* |
 | `time`, `math`, `random`, `randint` | standard modules. `time.sleep/time/monotonic` use **simulated** time |
@@ -13,6 +17,24 @@ same names DobotLab does:
 Lines such as `import time`, `from time import sleep` and `from random import randint` work. Dobot-specific imports
 (`apiscript`, `betagoscript`, `dobotlab`, `dobot_api`, `magician_go`, …) resolve to the same objects. If your DobotLab
 scripts import another name, run with `go-sim run --shim NAME` (or add it to `SHIM_MODULES` in `runtime/runner.py`).
+
+## Example
+
+```python
+# Reset the virtual odometer so this pose reads as (0, 0, 0).
+go.set_odometer_data(x=0, y=0, yaw=0)
+
+# Ask the chassis API to move 30 cm, then print the simulated odometer reading.
+go.set_move_dist(x=30, y=0, Vx=20, Vy=20)
+print(go.get_odometer_data())
+```
+
+Run the script in the GUI or from a terminal, supplying the local API source:
+
+```bash
+go-sim gui --api PATH_TO_MAGICIANGO_PY
+go-sim run my_script.py --api PATH_TO_MAGICIANGO_PY
+```
 
 ## Units and conventions
 | Quantity | Unit | Notes |
