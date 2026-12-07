@@ -36,11 +36,28 @@ htmlcov/
 Thumbs.db
 Desktop.ini
 
-# Local environment variables and logs
+# Local environment variables, credentials, and logs
 .env
 .env.*
 !.env.example
 *.log
+.netrc
+_netrc
+.pypirc
+.git-credentials
+credentials.json
+secrets.json
+secrets.yaml
+secrets.yml
+
+# Private keys and local credential stores
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
 
 # DobotLab API source is supplied locally, not distributed with this project.
 src/magician_go_sim/runtime/vendor/MagicianGo.py
